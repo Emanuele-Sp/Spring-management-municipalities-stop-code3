@@ -22,6 +22,11 @@ public class ComuniController {
     private ComuniRepository comuniRepository;
 
     /**
+     * Mappa generica per memorizzare coppie chiave-valore di qualsiasi tipo.
+     */
+    private Map<String, Object> map = new HashMap<>();
+
+    /**
      * Costruttore del controller con injection del repository.
      *
      * @param comuniRepository repository per la gestione delle entità Comuni
@@ -40,7 +45,7 @@ public class ComuniController {
     @GetMapping
     public ResponseEntity<Map<String, Object>> getAllComuni() {
         List<Comuni> comuni = comuniRepository.findAll();
-        Map<String, Object> map = new HashMap<>();
+
         if (comuni.isEmpty()) {
             Response res = Response.newResponse(HttpStatus.NOT_FOUND, "Lista vuota");
             map.put("response", res);
@@ -62,7 +67,7 @@ public class ComuniController {
     @GetMapping("/{codice_catastale}")
     public ResponseEntity<Map<String, Object>> findByCodiceCatastale(@PathVariable String codice_catastale) {
         Comuni comune = comuniRepository.findByCodiceCatastale(codice_catastale);
-        Map<String, Object> map = new HashMap<>();
+
         if (comune == null) {
             Response res = Response.newResponse(HttpStatus.NOT_FOUND, "Comune non trovato");
             map.put("response", res);
@@ -102,7 +107,6 @@ public class ComuniController {
     @PutMapping("{codice_catastale}")
     public ResponseEntity<Map<String, Object>> updateComune(@PathVariable String codice_catastale, @RequestBody Comuni comune) {
         Comuni updateComune = comuniRepository.findByCodiceCatastale(codice_catastale);
-        Map<String, Object> map = new HashMap<>();
         Response res;
         if (updateComune == null) {
             res = new Response(HttpStatus.NOT_FOUND, "Comune non trovato");
@@ -151,7 +155,6 @@ public class ComuniController {
      */
     @DeleteMapping("{codice_catastale}")
     public ResponseEntity<Map<String, Object>> deleteComune(@PathVariable String codice_catastale) {
-        HashMap map = new HashMap<>();
         if (!comuniRepository.existsByCodiceCatastale(codice_catastale)) {
             Response res = Response.newResponse(HttpStatus.NOT_FOUND, "Nessun comune presente con il seguente codice catastale");
             map.put("response", res);

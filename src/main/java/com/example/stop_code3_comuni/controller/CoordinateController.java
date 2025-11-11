@@ -20,6 +20,12 @@ public class CoordinateController {
     private CoordinateRepository coordinateRepository;
 
     /**
+     * Mappa generica per memorizzare coppie chiave-valore di qualsiasi tipo.
+     */
+    private Map<String, Object> map = new HashMap<>();
+
+
+    /**
      * Costruttore del controller con Injection del repository
      *
      * @param coordinateRepository
@@ -38,7 +44,7 @@ public class CoordinateController {
     @GetMapping
     public ResponseEntity<Map<String, Object>> findAll() {
         List<Coordinate> allCoordinate = coordinateRepository.findAll();
-        Map<String, Object> map = new HashMap<>();
+
         if (allCoordinate.isEmpty()) {
             Response res = Response.newResponse(HttpStatus.NOT_FOUND, "Lista vuota");
             map.put("response", res);
@@ -63,7 +69,7 @@ public class CoordinateController {
      */
     @PutMapping("{id}")
     public ResponseEntity<Map<String, Object>> updateCoordinate(@PathVariable Integer id, @RequestBody Coordinate coordinate) {
-        Map<String, Object> map = new HashMap<>();
+
         if (!coordinateRepository.existsById(id)) {
             Response res = Response.newResponse(HttpStatus.NOT_FOUND, "Coordinata non trovata");
             map.put("response", res);
